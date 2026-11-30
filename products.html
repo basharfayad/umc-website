@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Our Products | UMC Medical Cotton</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="translations.js" defer></script>
+    <script src="products.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            UMC<span>.</span>
+        </a>
+
+<nav>
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="index.html#about" data-i18n="about">About Us</a>
+    <a href="products.html" class="active" data-i18n="products">Products</a>
+    <a href="index.html#manufacturing" data-i18n="manufacturing">Manufacturing</a>
+    <a href="index.html#contact" data-i18n="contact">Contact</a>
+</nav>
+
+
+
+       <a href="index.html#contact" class="nav-button" data-i18n="getInTouch">
+    Get in Touch
+</a>
+    </header>
+
+
+    <main>
+
+        
+<section class="products-hero">
+
+    <p class="eyebrow" data-i18n="ourProducts">OUR PRODUCTS</p>
+
+    <h1>
+        <span data-i18n="qualityTitle">Quality You Can</span><br>
+        <span data-i18n="trust">Trust.</span>
+    </h1>
+
+    <p class="hero-description" data-i18n="heroDescription">
+        Discover our range of premium medical cotton
+        products, manufactured with care and precision.
+    </p>
+
+</section>
+
+
+
+        
+<section class="catalog">
+
+    <div class="catalog-heading">
+
+        <div>
+            <p class="eyebrow" data-i18n="productCollection">
+                PRODUCT COLLECTION
+            </p>
+
+            <h2 data-i18n="exploreOurProducts">
+                Explore Our Products
+            </h2>
+        </div>
+
+        <p class="product-count" id="product-count">
+            7 Products
+        </p>
+
+    </div>
+
+    <div class="catalog-controls">
+
+        <input
+            type="search"
+            id="product-search"
+            placeholder="Search products..."
+            data-i18n-placeholder="search"
+        >
+
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="all" data-i18n="allProducts">
+                All Products
+            </button>
+
+            <button class="filter-btn" data-filter="balls" data-i18n="cottonBalls">
+                Cotton Balls
+            </button>
+
+            <button class="filter-btn" data-filter="rolls" data-i18n="cottonRolls">
+                Cotton Rolls
+            </button>
+
+            <button class="filter-btn" data-filter="compressed" data-i18n="compressedCotton">
+                Compressed Cotton
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="product-grid" id="product-grid">
+        <!-- Products will be generated using JavaScript -->
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <footer id="contact">
+        <p>© 2026 United Medical Cotton. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

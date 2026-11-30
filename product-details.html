@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Product Details | UMC Medical</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="translations.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<script src="product-details.js" defer></script>
+<script src="quote-cart.js" defer></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            UMC<span>.</span>
+        </a>
+
+      <nav class="nav-links">
+
+    <a href="index.html" data-i18n="home">Home</a>
+    <a href="index.html#about" data-i18n="about">About Us</a>
+    <a href="index.html#products" data-i18n="products">Products</a>
+    <a href="index.html#manufacturing" data-i18n="manufacturing">Manufacturing</a>
+    <a href="index.html#certifications" data-i18n="certifications">Certifications</a>
+    <a href="index.html#contact" data-i18n="contact">Contact</a>
+
+</nav>
+
+<button
+    type="button"
+    class="nav-quote-cart"
+    id="nav-quote-cart"
+    aria-label="Open quote cart"
+    aria-expanded="false"
+>
+    <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <rect x="5" y="4" width="14" height="17" rx="2"/>
+        <rect x="9" y="2" width="6" height="4" rx="1"/>
+        <path d="M9 11h6M9 15h6"/>
+    </svg>
+
+    <span class="nav-quote-text" data-i18n="myQuote">
+        My Quote
+    </span>
+
+    <span class="nav-quote-count" id="nav-quote-count">
+        0
+    </span>
+</button>
+
+</header>
+
+
+    <main class="product-details-page">
+
+        <div class="breadcrumb">
+            <a href="index.html" data-i18n="home">Home</a>
+            <span>/</span>
+           <a href="index.html#products" data-i18n="products">Products</a>
+            <span>/</span>
+            <span id="breadcrumb-product" data-i18n="productDetails">Product Details</span>
+        </div>
+
+
+        <section class="product-details-container">
+
+            <div class="details-image-wrapper">
+                <img id="detail-image" src="" alt="Medical Cotton Product">
+            </div>
+
+            <div class="details-content">
+
+                <span class="product-category" id="detail-category" data-i18n="medicalCotton">
+                    MEDICAL COTTON
+                </span>
+
+                <h1 id="detail-name" data-i18n="loadingProduct">
+                    Loading Product...
+                </h1>
+
+                <p class="details-description" id="detail-description" data-i18n="productDescription">
+                    Discover our medical cotton products.
+                </p>
+
+                <div class="details-specifications">
+
+                    <div class="specification">
+                        <span data-i18n="productWeight">Product Weight</span>
+                        <strong id="detail-weight">-</strong>
+                    </div>
+
+                    <div class="specification">
+                        <span data-i18n="packaging">Packaging</span>
+                        <strong id="detail-units">-</strong>
+                    </div>
+
+                    <div class="specification">
+                        <span data-i18n="productCategory">Product Category</span>
+                        <strong id="detail-category-name">-</strong>
+                    </div>
+
+                </div>
+<!-- PRODUCT QUOTE QUANTITY -->
+
+<div class="detail-quote-builder">
+
+    <span class="detail-quote-label" data-i18n="orderQuantity">
+        ORDER QUANTITY
+    </span>
+
+    <div class="detail-quantity-row">
+
+        <span data-i18n="quantityCartons">
+            Quantity (Cartons)
+        </span>
+
+        <div class="detail-quantity-control">
+
+            <button
+                type="button"
+                id="detail-quantity-minus"
+                aria-label="Decrease quantity"
+            >
+                −
+            </button>
+
+            <input
+                type="number"
+                id="detail-quantity-value"
+                value="1"
+                min="1"
+                step="1"
+                aria-label="Quantity in cartons"
+            >
+
+            <button
+                type="button"
+                id="detail-quantity-plus"
+                aria-label="Increase quantity"
+            >
+                +
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="detail-total-units">
+
+        <span data-i18n="totalUnits">
+            Total Units
+        </span>
+
+        <strong id="detail-total-units">
+            —
+        </strong>
+
+    </div>
+
+ <button
+    type="button"
+    class="detail-add-quote-btn"
+    id="detail-add-quote"
+>
+    <span>+</span>
+    <span data-i18n="addToQuote">Add to Quote</span>
+</button>
+<button
+    type="button"
+    class="detail-view-cart-btn"
+    id="detail-view-cart"
+>
+    <span data-i18n="viewQuoteCart">View Quote Cart</span>
+    <span>→</span>
+</button>
+    <p
+        class="detail-quote-feedback"
+        id="detail-quote-feedback"
+        role="status"
+        aria-live="polite"
+        hidden
+    ></p>
+
+</div>
+                <p class="details-note" data-i18n="detailsNote">
+                    Contact our team for product availability and commercial inquiries.
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 United Medical Cotton. All Rights Reserved.</p>
+    </footer>
+
+<!-- QUOTE CART DRAWER -->
+
+<div
+    class="quote-cart-overlay"
+    id="quote-cart-overlay"
+    aria-hidden="true"
+></div>
+
+<aside
+    class="quote-cart-drawer"
+    id="quote-cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quote-cart-title"
+    hidden
+>
+
+    <div class="quote-cart-header">
+
+        <div>
+            <span class="quote-cart-eyebrow" data-i18n="selectedProducts">
+                YOUR SELECTED PRODUCTS
+            </span>
+
+            <h2 id="quote-cart-title" data-i18n="myQuote">
+                My Quote
+            </h2>
+        </div>
+
+        <button
+            type="button"
+            class="quote-cart-close"
+            id="quote-cart-close"
+            aria-label="Close quote cart"
+        >
+            &times;
+        </button>
+
+    </div>
+
+    <div class="quote-cart-items" id="quote-cart-items"></div>
+
+    <div class="quote-cart-summary">
+
+        <div class="quote-summary-row">
+            <span data-i18n="quoteProductCount">
+                Selected Products
+            </span>
+            <strong id="quote-cart-product-count">0</strong>
+        </div>
+
+        <div class="quote-summary-row">
+            <span data-i18n="totalCartons">
+                Total Cartons
+            </span>
+            <strong id="quote-cart-total">0</strong>
+        </div>
+
+        <button
+            type="button"
+            class="quote-cart-submit"
+            id="quote-cart-submit"
+            disabled
+        >
+            <span data-i18n="requestQuote">Request a Quote</span>
+            <span>→</span>
+        </button>
+
+        <p class="quote-cart-note" data-i18n="quoteCartNote">
+            No payment required. Our team will contact you.
+        </p>
+
+        <button
+            type="button"
+            class="quote-cart-continue"
+            id="quote-cart-continue"
+            data-i18n="continueExploring"
+        >
+            Continue Exploring Products
+        </button>
+
+    </div>
+<div class="quote-checkout" id="quote-checkout" hidden>
+
+    <button
+        type="button"
+        class="quote-checkout-back"
+        id="quote-checkout-back"
+    >
+        <span>←</span>
+        <span data-i18n="backToQuote">Back to My Quote</span>
+    </button>
+
+    <div class="quote-checkout-heading">
+
+        <span data-i18n="businessInquiry">
+            UMC BUSINESS INQUIRY
+        </span>
+
+        <h2 data-i18n="requestQuote">
+            Request a Quote
+        </h2>
+
+        <p data-i18n="quoteDescription">
+            Tell us what you need. Our team will get back to you.
+        </p>
+
+    </div>
+
+    <!-- ORDER SUMMARY -->
+
+    <div class="quote-checkout-order">
+
+        <h3 data-i18n="orderSummary">
+            Order Summary
+        </h3>
+
+        <div id="quote-checkout-products"></div>
+
+        <div class="quote-checkout-total">
+
+            <span data-i18n="totalCartons">
+                Total Cartons
+            </span>
+
+            <strong id="quote-checkout-total">0</strong>
+
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER INFORMATION -->
+
+    <form id="quote-checkout-form">
+
+        <label for="checkout-name" data-i18n="fullName">
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="checkout-name"
+            autocomplete="name"
+            required
+        >
+
+        <label for="checkout-email" data-i18n="businessEmail">
+            Business Email
+        </label>
+
+        <input
+            type="email"
+            id="checkout-email"
+            autocomplete="email"
+            required
+        >
+
+        <label for="checkout-company" data-i18n="companyName">
+            Company Name
+        </label>
+
+        <input
+            type="text"
+            id="checkout-company"
+            autocomplete="organization"
+        >
+
+        <label for="checkout-phone" data-i18n="phoneNumber">
+            Phone Number
+        </label>
+
+        <input
+            type="tel"
+            id="checkout-phone"
+            autocomplete="tel"
+            required
+        >
+
+        <label for="checkout-message" data-i18n="additionalDetails">
+            Additional Details
+        </label>
+
+        <textarea
+    id="checkout-message"
+    rows="4"
+></textarea>
+
+<div class="g-recaptcha"
+     data-sitekey="6LceSjkuAAAAAHX4PPqhAyBBIzV9NVudXEy_yQm3"
+     data-theme="dark">
+</div>
+
+<button
+    type="submit"
+    class="quote-checkout-send"
+    id="quote-checkout-send"
+>
+    <span data-i18n="sendQuotation">
+        Send Quotation Request
+    </span>
+    <span>→</span>
+</button>
+
+<p
+    class="quote-checkout-feedback"
+    id="quote-checkout-feedback"
+    role="status"
+    aria-live="polite"
+    hidden
+></p>
+
+    </form>
+
+</div>
+</aside>
+
+</body>
+</html>
